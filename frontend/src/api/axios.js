@@ -1,64 +1,32 @@
 import axios from "axios";
+import { authStore } from "../lib/storage";
 
+// Backend URL (backend/.env PORT defaults to 4000).
 const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 const API = axios.create({
   baseURL: BASE,
-  timeout: 20000, // 20s - adjust if you want
+  timeout: 20000,
   headers: { "Content-Type": "application/json" },
-  // withCredentials: true, // enable later if you switch to cookies/httpOnly
 });
 
+// Logged in: send the token with every request.
+API.interceptors.request.use((config) => {
+  const token = authStore.getSnapshot()?.token;
+  if (token && !config.headers.Authorization) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
 
-// --- Request interceptor: add Authorization header automatically ---
-API.interceptors.request.use(
-  (config) => {
-    try {
-      const token = localStorage.getItem("token");
-      if (token) {
-        config.headers = config.headers || {};
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-    } catch (e) {
-      // ignore localStorage errors in SSR contexts
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-// --- Response interceptor: global 401 handling & pass through others ---
+// The token expired or the account is gone: log out in this browser.
 API.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    const status = error?.response?.status;
-    if (status === 401) {
-      // token invalid/expired — clear and redirect to login
-      try {
-        localStorage.removeItem("token");
-      } catch (e) {} // ignore
-      if (typeof window !== "undefined") {
-        // replace location so user cannot go back to protected page
-        window.location.replace("/login");
-      }
+  (res) => res,
+  (err) => {
+    const sentToken = err?.config?.headers?.Authorization;
+    if (err?.response?.status === 401 && sentToken && sentToken === `Bearer ${authStore.getSnapshot()?.token}`) {
+      authStore.set(null);
     }
-    return Promise.reject(error);
+    return Promise.reject(err);
   }
 );
-
-// --- Small helpers for token management (optional convenience) ---
-export function setAuthToken(token) {
-  if (!token) return;
-  localStorage.setItem("token", token);
-}
-
-export function clearAuthToken() {
-  localStorage.removeItem("token");
-}
-
-export function getAuthToken() {
-  return localStorage.getItem("token");
-}
-
 
 export default API;
