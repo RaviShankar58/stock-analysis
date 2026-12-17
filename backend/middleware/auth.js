@@ -1,17 +1,20 @@
-import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
+import { isMongoReady } from "../config/db.js";
+import { Account } from "../models/Account.js";
+import { authConfigured, verifyToken } from "../services/auth/tokens.js";
 
-export const authMiddleware = (req, res, next) => {
-  const token = req.headers["authorization"]?.split(" ")[1]; // "Bearer <token>"
+/** Accounts need MongoDB and JWT_SECRET. Without them, answer 503 instead of crashing. */
+export function accountsAvailable(req, res, next) {
+  if (isMongoReady() && authConfigured()) return next();
+  res.status(503).json({ error: "Accounts are unavailable right now. Please try again later." });
+}
 
-  if (!token) {
-    return res.status(401).json({ message: "Access denied. No token provided." });
-  }
-
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded;
-    next();
-  } catch (err) {
-    return res.status(401).json({ message: "Invalid or expired token." });
-  }
-};
+/** Requires "Authorization: Bearer <token>"; sets req.account (a Mongoose document). */
+export async function requireAuth(req, res, next) {
+  const [scheme, token] = String(req.headers.authorization || "").split(" ");
+  const id = scheme === "Bearer" && token ? verifyToken(token) : null;
+  const account = id && mongoose.isValidObjectId(id) ? await Account.findById(id) : null;
+  if (!account) return res.status(401).json({ error: "Please log in again." });
+  req.account = account;
+  next();
+}

@@ -1,43 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* global font */
-body {
-  font-family: "Space Grotesk", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  background-color: #071026;
-}
-
-/* small helper for inputs to keep placeholder color visible */
-::placeholder {
-  color: #9aa6b2;
-}
-
-@keyframes gradientWave {
-  0% {
-    background-position: 0% 50%;
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
   }
-  25% {
-    background-position: 50% 100%;
+  body {
+    @apply bg-ink-950 font-sans text-slate-200 antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 15% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+      radial-gradient(50rem 25rem at 90% 0%, rgba(217, 70, 239, 0.12), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
   }
-  50% {
-    background-position: 100% 50%;
+  ::selection {
+    @apply bg-indigo-500/40 text-white;
   }
-  75% {
-    background-position: 50% 0%;
+  ::placeholder {
+    color: #8591a7;
   }
-  100% {
-    background-position: 0% 50%;
+  :focus-visible {
+    @apply outline-none ring-2 ring-indigo-400/70 ring-offset-0;
+  }
+  mark {
+    @apply rounded-sm bg-indigo-400/25 px-0.5 text-inherit;
   }
 }
 
-.animated-bg {
-  background: linear-gradient(-45deg, #000000, #011154, #3d0181, #000a3f);
-  background-size: 400% 400%;
-  animation: gradientWave 10s ease-in-out infinite;
-  min-height: 100vh;
-  width: 100%;
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.03] shadow-xl shadow-black/20 backdrop-blur-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-slate-300 transition hover:border-white/20 hover:bg-white/[0.08] hover:text-white;
+  }
+  .icon-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-sm text-slate-300 transition hover:border-white/20 hover:bg-white/[0.08] hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-white/[0.06];
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/[0.07] to-transparent;
+  }
+  .section-title {
+    @apply font-display text-lg font-semibold tracking-tight text-white;
+  }
 }
 
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
