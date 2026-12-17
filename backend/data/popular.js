@@ -1,0 +1,88 @@
+// Hand-curated lists that make search and news matching smarter.
+// NSE tickers here must exist in data/nse-equities.json (others are ignored).
+
+// Large, frequently searched Indian stocks: ranked higher in search and shown as quick picks.
+export const POPULAR_IN = [
+  "RELIANCE", "TCS", "HDFCBANK", "ICICIBANK", "INFY", "SBIN", "BHARTIARTL", "ITC", "LT", "HINDUNILVR",
+  "BAJFINANCE", "HCLTECH", "KOTAKBANK", "MARUTI", "SUNPHARMA", "AXISBANK", "M&M", "ULTRACEMCO", "NTPC",
+  "TITAN", "ONGC", "ADANIENT", "ADANIPORTS", "POWERGRID", "TATASTEEL", "WIPRO", "COALINDIA", "BAJAJFINSV",
+  "NESTLEIND", "JSWSTEEL", "ASIANPAINT", "GRASIM", "TECHM", "HINDALCO", "TRENT", "BEL", "ETERNAL",
+  "SBILIFE", "HDFCLIFE", "CIPLA", "DRREDDY", "TATACONSUM", "APOLLOHOSP", "EICHERMOT", "BAJAJ-AUTO",
+  "SHRIRAMFIN", "INDUSINDBK", "HEROMOTOCO", "JIOFIN", "TMPV", "IRFC", "HAL", "DMART", "ZYDUSLIFE", "VEDL",
+];
+
+// Other names people (and headlines) use for a company. Used for search and news matching.
+export const ALIASES = {
+  RELIANCE: ["RIL", "Reliance Industries"],
+  TCS: ["Tata Consultancy"],
+  SBIN: ["SBI", "State Bank of India"],
+  HINDUNILVR: ["HUL", "Hindustan Unilever"],
+  "M&M": ["Mahindra & Mahindra", "M&M"],
+  "BAJAJ-AUTO": ["Bajaj Auto"],
+  LT: ["L&T", "Larsen & Toubro", "Larsen and Toubro"],
+  INFY: ["Infosys"],
+  ETERNAL: ["Zomato", "Eternal", "Blinkit"],
+  TMPV: ["Tata Motors"],
+  BHARTIARTL: ["Airtel", "Bharti Airtel"],
+  KOTAKBANK: ["Kotak Mahindra Bank", "Kotak Bank"],
+  ICICIBANK: ["ICICI Bank"],
+  HDFCBANK: ["HDFC Bank"],
+  AXISBANK: ["Axis Bank"],
+  ULTRACEMCO: ["UltraTech Cement"],
+  ADANIENT: ["Adani Enterprises"],
+  ADANIPORTS: ["Adani Ports"],
+  POWERGRID: ["Power Grid"],
+  COALINDIA: ["Coal India"],
+  JSWSTEEL: ["JSW Steel"],
+  TATASTEEL: ["Tata Steel"],
+  SUNPHARMA: ["Sun Pharma"],
+  DRREDDY: ["Dr Reddy's", "Dr Reddys"],
+  APOLLOHOSP: ["Apollo Hospitals"],
+  EICHERMOT: ["Eicher Motors", "Royal Enfield"],
+  HEROMOTOCO: ["Hero MotoCorp"],
+  BAJFINANCE: ["Bajaj Finance"],
+  BAJAJFINSV: ["Bajaj Finserv"],
+  ASIANPAINT: ["Asian Paints"],
+  NESTLEIND: ["Nestle India"],
+  TATACONSUM: ["Tata Consumer"],
+  SHRIRAMFIN: ["Shriram Finance"],
+  INDUSINDBK: ["IndusInd Bank"],
+  JIOFIN: ["Jio Financial"],
+  HDFCLIFE: ["HDFC Life"],
+  SBILIFE: ["SBI Life"],
+  TECHM: ["Tech Mahindra"],
+  HCLTECH: ["HCLTech", "HCL Technologies"],
+  BEL: ["Bharat Electronics"],
+  HAL: ["Hindustan Aeronautics"],
+  DMART: ["Avenue Supermarts", "DMart"],
+  IRFC: ["Indian Railway Finance"],
+  ZYDUSLIFE: ["Zydus Lifesciences", "Zydus"],
+  VEDL: ["Vedanta"],
+  MARUTI: ["Maruti Suzuki"],
+};
+
+// Popular US/global listings (Yahoo-style symbols).
+export const GLOBAL_STOCKS = [
+  ["AAPL", "Apple", "NASDAQ"], ["MSFT", "Microsoft", "NASDAQ"], ["NVDA", "NVIDIA", "NASDAQ"],
+  ["GOOGL", "Alphabet (Google)", "NASDAQ"], ["AMZN", "Amazon", "NASDAQ"], ["META", "Meta Platforms", "NASDAQ"],
+  ["TSLA", "Tesla", "NASDAQ"], ["BRK-B", "Berkshire Hathaway", "NYSE"], ["AVGO", "Broadcom", "NASDAQ"],
+  ["JPM", "JPMorgan Chase", "NYSE"], ["V", "Visa", "NYSE"], ["MA", "Mastercard", "NYSE"],
+  ["UNH", "UnitedHealth Group", "NYSE"], ["XOM", "Exxon Mobil", "NYSE"], ["JNJ", "Johnson & Johnson", "NYSE"],
+  ["WMT", "Walmart", "NYSE"], ["PG", "Procter & Gamble", "NYSE"], ["HD", "Home Depot", "NYSE"],
+  ["COST", "Costco", "NASDAQ"], ["NFLX", "Netflix", "NASDAQ"], ["AMD", "Advanced Micro Devices", "NASDAQ"],
+  ["INTC", "Intel", "NASDAQ"], ["ORCL", "Oracle", "NYSE"], ["CRM", "Salesforce", "NYSE"],
+  ["ADBE", "Adobe", "NASDAQ"], ["KO", "Coca-Cola", "NYSE"], ["PEP", "PepsiCo", "NASDAQ"],
+  ["DIS", "Walt Disney", "NYSE"], ["BA", "Boeing", "NYSE"], ["NKE", "Nike", "NYSE"],
+  ["PFE", "Pfizer", "NYSE"], ["MRK", "Merck", "NYSE"], ["LLY", "Eli Lilly", "NYSE"],
+  ["BAC", "Bank of America", "NYSE"], ["GS", "Goldman Sachs", "NYSE"], ["MS", "Morgan Stanley", "NYSE"],
+  ["C", "Citigroup", "NYSE"], ["CVX", "Chevron", "NYSE"], ["T", "AT&T", "NYSE"],
+  ["VZ", "Verizon", "NYSE"], ["UBER", "Uber", "NYSE"], ["PLTR", "Palantir", "NASDAQ"],
+  ["PYPL", "PayPal", "NASDAQ"], ["QCOM", "Qualcomm", "NASDAQ"], ["TSM", "Taiwan Semiconductor (TSMC)", "NYSE"],
+  ["BABA", "Alibaba", "NYSE"], ["SONY", "Sony", "NYSE"], ["TM", "Toyota Motor", "NYSE"],
+  ["ASML", "ASML Holding", "NASDAQ"], ["NVO", "Novo Nordisk", "NYSE"], ["SAP", "SAP", "NYSE"],
+  ["ARM", "Arm Holdings", "NASDAQ"], ["COIN", "Coinbase", "NASDAQ"], ["SBUX", "Starbucks", "NASDAQ"],
+  ["MCD", "McDonald's", "NYSE"], ["IBM", "IBM", "NYSE"], ["SHOP", "Shopify", "NYSE"],
+  ["SPOT", "Spotify", "NYSE"], ["ABNB", "Airbnb", "NASDAQ"], ["MU", "Micron Technology", "NASDAQ"],
+];
+
+export const POPULAR_GLOBAL = ["AAPL", "NVDA", "MSFT", "TSLA", "AMZN", "GOOGL"];
