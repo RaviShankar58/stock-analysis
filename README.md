@@ -5,7 +5,9 @@ Search any NSE or US stock and get the latest news from many sources, plus an AI
 ---
 
 ## 🌐 Live Demo
-https://stock-analysis-frontend-3p33.onrender.com (may still run the pre-v2 version)
+https://stock-analysis-frontend-3p33.onrender.com
+
+Hosted on Render's free tier, which sleeps when idle: the first visit after a quiet spell can take about a minute to load.
 
 ---
 
@@ -47,7 +49,7 @@ React app ──► Express API ──► cache (memory, + MongoDB if MONGO_URI 
                          (provider chain; keyword scan if every provider fails)
 ```
 
-No scraping, no cron job: everything is fetched on demand and cached (headlines and stock news 15 min, AI analysis 3 h).
+No scraping, no cron job: everything is fetched on demand and cached (headlines and stock news 15 min, AI analysis 3 h). An open home page re-checks the free RSS headlines every 3 h; the AI never runs on its own.
 
 ---
 
@@ -56,7 +58,7 @@ No scraping, no cron job: everything is fetched on demand and cached (headlines 
 Requires Node.js 20+.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/RaviShankar58/stock-analysis.git
 cd stock-analysis
 
 # backend
@@ -97,7 +99,7 @@ VITE_API_URL=http://localhost:4000
 | `GEMINI_API_KEY` / `GEMINI_MODEL` | Google AI Studio (default model `gemini-flash-latest`) |
 | `GROQ_API_KEY` / `GROQ_MODEL` | Groq (default `openai/gpt-oss-120b`) |
 | `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` | OpenRouter (default `openrouter/free`, which picks any free model) |
-| `LLM_CUSTOM_BASE_URL` / `LLM_CUSTOM_API_KEY` / `LLM_CUSTOM_MODEL` | Any other OpenAI-compatible endpoint (Mistral, GitHub Models, local Ollama, …) |
+| `LLM_CUSTOM_BASE_URL` / `LLM_CUSTOM_API_KEY` / `LLM_CUSTOM_MODEL` | Any other OpenAI-compatible endpoint (a local Ollama, Mistral, …) |
 | `GNEWS_API_KEY`, `MARKETAUX_API_KEY`, `NEWSDATA_API_KEY` | Extra news APIs (free tiers) |
 | `QUOTES_ENABLED` | Set `false` to turn off Yahoo prices |
 
@@ -107,9 +109,38 @@ Free tiers change often, so model names live in `.env`. Add 2–3 keys and the A
 
 | Provider | Get a key | Notes |
 |---|---|---|
-| Google Gemini | https://aistudio.google.com/apikey | Free tier with per-model daily limits |
 | Groq | https://console.groq.com/keys | Very fast; free tier with per-model daily limits |
 | OpenRouter | https://openrouter.ai/keys | `:free` models, about 50 requests/day without credits |
+| Google Gemini | https://aistudio.google.com/apikey | Free tier with per-model daily limits |
+
+---
+
+## ☁️ Deploying (Render, free tier)
+
+Your local `.env` files are git-ignored and never uploaded: production values go in each Render service's **Environment** tab.
+
+**Backend: Web Service**
+
+| Setting | Value |
+|---|---|
+| Root Directory | `backend` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Environment | `NODE_ENV=production`, `FRONTEND_URL=<your frontend URL>` (no trailing `/`), `MONGO_URI`, `JWT_SECRET` (a new random value, not your local one), your AI keys and `LLM_ORDER`. Don't set `PORT`: Render sets it. |
+
+**Frontend: Static Site**
+
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+| Environment | `VITE_API_URL=<your backend URL>`. It is built into the bundle, so redeploy after changing it. |
+| Redirects/Rewrites | Source `/*`, Destination `/index.html`, Action **Rewrite** (so links like `/stock/RELIANCE` survive a refresh) |
+
+Then:
+- MongoDB Atlas → Network Access must allow `0.0.0.0/0`, since free Render services have no fixed IP.
+- Pushing to `main` redeploys both services. Check `<your backend URL>/api/health` afterwards: it should show `"mongo":"connected"` and your AI providers.
 
 ---
 
